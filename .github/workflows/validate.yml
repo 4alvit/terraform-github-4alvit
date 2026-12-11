@@ -2,14 +2,15 @@ name: Local validation
 'on':
   workflow_call: {}
   workflow_dispatch: {}
+# Declared here because a caller may only grant permissions a called workflow
+# declares at this level: quality-gate.yml and ci.yml grant exactly this, and the
+# ladder's gate reads tier conclusions while its closer cancels stuck tiers.
 permissions:
   contents: read
+  actions: write
 jobs:
   validate:
     name: Repository validation
-    # The ladder declares contents: read and actions: write at its top level, so
-    # the caller may grant exactly that: the gate reads tier conclusions and the
-    # closer cancels tiers left without a runner.
     permissions:
       contents: read
       actions: write
