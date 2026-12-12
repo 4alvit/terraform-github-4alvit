@@ -286,6 +286,32 @@ locals {
         "google-home", "home-assistant", "iot", "stats", "voice"
       ]
     },
+
+    # Adopted existing repositories. Every setting below matches the live
+    # repository metadata so the first plan reports imports without changes;
+    # see adopted-repositories.tf for the imports and their policy resources.
+    gh_traffic_archive = {
+      name             = "gh-traffic-archive"
+      description      = "Durable archive of GitHub repository traffic (views/clones), snapshotted daily before GitHub's 14-day window expires"
+      visibility       = "public"
+      has_wiki         = false
+      allow_auto_merge = false
+      license_template = ""
+      topics           = []
+    },
+
+    h3_openwrt_backup = {
+      name             = "h3-openwrt-backup"
+      description      = "Private encrypted recovery archive for the h3 EdgeRouter 4: configuration, files, internal storage and change history"
+      visibility       = "private"
+      has_wiki         = false
+      allow_auto_merge = false
+      # The repository already carries an MIT license file. This create-only
+      # input is not applied to an existing repository and the provider does not
+      # read it back, so a template name would only add drift to the import.
+      license_template = ""
+      topics           = []
+    },
   }
 }
 
