@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update the disclosed local provider to 6.13.0-openssf.4, built with Go 1.27.5 and x/net 0.64.0. This addresses the Go standard library advisories GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 and the x/net copies of GO-2026-7051 and GO-2026-7052, preserving the complete source-qualified lock graph; existing HCP providers and infrastructure are unchanged.
 - Complete the one-review policy for both voice projects and the Home Assistant Terraform repository, retaining their existing CI checks and administrator/owner exceptions. Validate the reviewed plan before applying; the broader security rollout remains separately controlled.
 
 - Update the disclosed local provider to 6.13.0-openssf.3 with x/net 0.62.0 and its compatible transitive modules, addressing GO-2026-6860 and GO-2026-6866. Preserve the complete source-qualified lock graph; existing HCP providers and infrastructure are unchanged.
