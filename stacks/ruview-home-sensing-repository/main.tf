@@ -90,10 +90,14 @@ locals {
 
 resource "github_actions_variable" "runner" {
   for_each = {
-    CI_RUNNER_MODE              = var.ci_runner_mode
-    CI_RUNNER_LABELS            = jsonencode(["${local.runner_pool_prefix}-ci"])
+    CI_RUNNER_MODE = var.ci_runner_mode
+    # The -ci and -automation scale sets of this prefix were deleted with the
+    # arc-private-ci namespace on 2026-12-14. Only the native ARM64 scale set
+    # survived, so x64 and metadata jobs resolve to the run.cloud tier, which is
+    # the tier the ladder places after GitHub-hosted.
+    CI_RUNNER_LABELS            = jsonencode(["runcloud-standard-4"])
     CI_RUNNER_ARM64_LABELS      = jsonencode(["${local.runner_pool_prefix}-arm64"])
-    CI_RUNNER_AUTOMATION_LABELS = jsonencode(["${local.runner_pool_prefix}-automation"])
+    CI_RUNNER_AUTOMATION_LABELS = jsonencode(["runcloud-standard-4"])
   }
   repository    = github_repository.ruview.name
   variable_name = each.key
