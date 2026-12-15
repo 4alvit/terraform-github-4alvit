@@ -39,14 +39,17 @@ configuration.
 of `4alvit/ruview-home-sensing`, matching the private fleet renderer:
 
 - `CI_RUNNER_MODE`: the explicitly selected backend.
-- `CI_RUNNER_LABELS`: `["runcloud-standard-4"]` for x64 build jobs.
-- `CI_RUNNER_ARM64_LABELS`: `["private-9f95fd05bbfc-arm64"]` for native ARM64 jobs.
-- `CI_RUNNER_AUTOMATION_LABELS`: `["runcloud-standard-4"]` for isolated metadata jobs.
+- `CI_RUNNER_LABELS`: `["self-hosted","jit-ci-ruview-home-sensing"]` for x64 build jobs.
+- `CI_RUNNER_ARM64_LABELS`: `["runcloud-arm64-h7"]` for native ARM64 jobs.
+- `CI_RUNNER_AUTOMATION_LABELS`: `["self-hosted","jit-automation-ruview-home-sensing"]` for isolated metadata jobs.
 
 The `private-9f95fd05bbfc-ci` and `private-9f95fd05bbfc-automation` scale sets
-were deleted with the `arc-private-ci` namespace on 2026-12-14; only the native
-ARM64 scale set of this prefix survives. x64 and metadata jobs therefore resolve
-to the run.cloud tier, which is the tier the ladder places after GitHub-hosted.
+were deleted with the `arc-private-ci` namespace on 2026-12-14, and the run.cloud
+credit is spent this month, so its labels queue a job rather than fail it. x64
+and metadata jobs therefore name this repository's per-job pools in the jit
+runner broker (`4alvit/k3s-self-healing`, `deployments/16-jit-runner-broker`).
+The broker has no ARM64 worker image, so the native ARM64 selector keeps the
+`runcloud-arm64-h7` lane for the manual `arm64` smoke profile.
 
 Each scale set registers against this repository and uses `minRunners: 0`:
 a queued job creates a temporary worker, results and post steps complete, and
@@ -54,7 +57,9 @@ ARC deletes the worker. The controller/listener remain available. These
 Terraform variables do not install or register runners. Qualify every pool
 before applying the self-hosted route. An existing `CI_RUNNER_GENERAL_LABELS`
 override must be removed or explicitly set to the qualified CI pool, otherwise
-it takes precedence in the long-running RuView validation job.
+it takes precedence in the long-running RuView validation job; it is set to the
+`jit-ci-` pool, not to the ARM64 lane, because the consumer and workflow-syntax
+jobs are Python, Node and Terraform checks.
 
 To switch to GitHub-hosted compute, prepare a complete saved plan in this root
 with `-var='ci_runner_mode=github'`, review it, and apply those saved bytes. To
