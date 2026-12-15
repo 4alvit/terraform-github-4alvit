@@ -39,9 +39,14 @@ configuration.
 of `4alvit/ruview-home-sensing`, matching the private fleet renderer:
 
 - `CI_RUNNER_MODE`: the explicitly selected backend.
-- `CI_RUNNER_LABELS`: `["private-9f95fd05bbfc-ci"]` for x64 build jobs.
+- `CI_RUNNER_LABELS`: `["runcloud-standard-4"]` for x64 build jobs.
 - `CI_RUNNER_ARM64_LABELS`: `["private-9f95fd05bbfc-arm64"]` for native ARM64 jobs.
-- `CI_RUNNER_AUTOMATION_LABELS`: `["private-9f95fd05bbfc-automation"]` for isolated metadata jobs.
+- `CI_RUNNER_AUTOMATION_LABELS`: `["runcloud-standard-4"]` for isolated metadata jobs.
+
+The `private-9f95fd05bbfc-ci` and `private-9f95fd05bbfc-automation` scale sets
+were deleted with the `arc-private-ci` namespace on 2026-12-14; only the native
+ARM64 scale set of this prefix survives. x64 and metadata jobs therefore resolve
+to the run.cloud tier, which is the tier the ladder places after GitHub-hosted.
 
 Each scale set registers against this repository and uses `minRunners: 0`:
 a queued job creates a temporary worker, results and post steps complete, and
