@@ -27,6 +27,12 @@ Repository destruction is guarded by `prevent_destroy` while its resource block
 remains present. That safeguard is not a substitute for reviewing configuration
 removal. Source publication and application deployment are separate operations.
 
+The one approved exception to the no-change rule: the owner published the
+repository this root owns, so the reviewed configuration declares `public`
+visibility. Expect a plan whose only change is that visibility attribute; keep
+the root directory name, resource addresses and state lineage unchanged so the
+published repository keeps its identity.
+
 From the repository root, `bash scripts/ci.sh` validates the configured roots
 without backend access. Keep the complete resource inventory and deployment
 receipts with the operator's protected configuration, outside public documentation.
