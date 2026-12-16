@@ -150,11 +150,11 @@ See the [supported TLS profile](docs/TLS_PROFILE.md), [assessment evidence](docs
 
 The [disclosed secure-provider profile](docs/SECURE_PROVIDER.md) builds a reviewed patched GitHub provider, validates an isolated source copy and supports a guarded independent local deployment with OpenTofu; production locks and state are not automatically changed. The [engine advisory assessment](docs/OPENTOFU_ADVISORIES.md) is dated and scoped.
 
-### Explicit private-repository reviewer grants
+### Explicit repository reviewer grants
 
 The owner approved `californiantiramisu` collaborator access only to
-`house-fiber-atlas` and `alvit-meet` for the remaining private
-runner review PRs. The existing `automation_bot` resource records `push` access
+`house-fiber-atlas` and `alvit-meet` for the runner review PRs raised while those
+repositories were private. The existing `automation_bot` resource records `push` access
 for those repositories, and explicit import blocks adopt the already
 accepted invitations. This change neither creates repositories nor grants
 organization membership, administration, or access to additional repositories.

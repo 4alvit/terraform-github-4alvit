@@ -37,7 +37,7 @@ variable "private_repository" {
 resource "github_repository" "atlas" {
   name                   = var.private_repository.name
   description            = var.private_repository.description
-  visibility             = "private"
+  visibility             = "public"
   has_issues             = true
   has_projects           = false
   has_wiki               = false
