@@ -30,7 +30,7 @@ data "github_user" "authenticated" {
 resource "github_repository" "harness" {
   name                   = "claude-harness"
   description            = "Claude CLI harness with scoped instructions, model routing, and optional tool integrations"
-  visibility             = "private"
+  visibility             = "public"
   has_issues             = true
   has_projects           = false
   has_wiki               = false

@@ -202,7 +202,7 @@ locals {
     github_deploy_webhook = {
       name             = "github-deploy-webhook"
       description      = "GitHub deploy webhook for Cerbo/Synology/Portainer releases (+ Cloudflare Tunnel ingress; extracted from inverter-monitoring)"
-      visibility       = "private"
+      visibility       = "public"
       has_wiki         = false
       license_template = ""
       topics = [
