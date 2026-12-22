@@ -52,12 +52,6 @@ variable "release_default_branches" {
   default     = {}
 }
 
-variable "release_reviewer_login" {
-  description = "GitHub login approving stable promotion and production deployments"
-  type        = string
-  default     = "4alvit"
-}
-
 # Read actual visibility so an example cannot accidentally require paid features
 # after a repository becomes private. All repository sets remain empty by default.
 data "github_repository" "release_standard" {
@@ -81,11 +75,6 @@ locals {
   release_protected_gate_repositories       = setintersection(var.release_gate_repositories, local.release_public_repositories)
   release_protected_channel_repositories    = setintersection(var.release_channel_repositories, local.release_public_repositories)
   release_protected_deployment_repositories = setintersection(var.production_deployment_repositories, local.release_public_repositories)
-}
-
-data "github_user" "release_reviewer" {
-  count    = length(setunion(local.release_protected_channel_repositories, local.release_protected_deployment_repositories)) > 0 ? 1 : 0
-  username = var.release_reviewer_login
 }
 
 resource "github_repository_ruleset" "release_quality_gate" {
@@ -200,14 +189,11 @@ resource "github_repository_environment" "release_standard" {
   for_each    = local.release_environments
   repository  = each.value.repository
   environment = each.value.environment
-  # Single-maintainer workflow: the owner may request and approve a promotion.
-  # Team deployments can change this to true after adding a second reviewer.
+  # Automation approves its own release deployments by decision (2026-12-22).
+  # The environment records and sequences publication; it is not a human gate,
+  # because a required reviewer the deploying account can satisfy is no gate at all.
   prevent_self_review = false
-  # The owner keeps administrator bypass enabled for release approvals.
-  can_admins_bypass = each.value.environment == "release" ? true : null
-  reviewers {
-    users = [tonumber(data.github_user.release_reviewer[0].id)]
-  }
+  can_admins_bypass   = each.value.environment == "release" ? true : null
   deployment_branch_policy {
     protected_branches     = false
     custom_branch_policies = true
