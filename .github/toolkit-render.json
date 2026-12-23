@@ -1,20 +1,28 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de",
+  "revision": "d0c37d907329cc53302471c778a37fd451941919",
   "channel": "stable",
   "files": {
+    ".githooks/commit-msg": "be8170622f15f3fac8f63f93bfb11ba07e69e7499dd8e55dcff05aec9c0828c7",
+    ".githooks/pre-commit": "852425b33e1a0120164090d5d7f8abd5679ed066dcd1e3ced7c0a38b7b915dac",
     ".github/requirements-workflow-contracts.txt": "e703144716a72ea91b993b49f9741535dab4c90ee55a69009852da4f70477506",
     ".github/workflow-tests/test_merger_transport_pairing.py": "11c2b20e773b3088d6109bcc06e5693dff3933964919de8a85723b6bf13b8339",
-    ".github/workflow-tests/test_workflow_yaml_contracts.py": "1bf3e07f705fb07d9ec83b1050da4b24f80866e9ec0b770cc7c0c73249346f60",
-    ".github/workflows/quality-gate.yml": "7d08c6ff5a8dceb1bf9bec12e9f37751a957e58f8ffcc1acabc4f5ce510d44e7",
-    ".sonarcloud.properties": "8a80dbd2b79bc69b2fe148672cc6f6e1903b2be222d6c650add2fea4bacb8dbb",
-    "docs/release-workflow.md": "13309140b30c91ceec8c41e8e666ed106d6cda56027972424831637b57893276",
+    ".github/workflow-tests/test_workflow_yaml_contracts.py": "28cf5d9aad6d6a2850b027b0e2e1ee0c773208265c3784e256ed648cee8e2928",
+    ".github/workflows/quality-gate.yml": "4349ab15b0284450b5c41d4927ddb3e546b4cdb82fee2f0300859f7e4e420267",
+    ".gitignore": "94c09d7e29831d89e736db840631c60e8c5343a525186ebe8bfa01ec2275816f",
+    ".sonarcloud.properties": "9e7d869294168e3fd0f53b8a0e3877785aa485b47dc81815cb752f10e9fa0bae",
+    "docs/release-workflow.md": "6f68fb1673d0c39ce4a8e65b2a260646a2927cb5cc49699ffdbe599523246029",
     "scripts/actionlint_compat.py": "f6dfd402d63eaaee7c22ec2050724edab1b0705b421e7171b8678e57d7f54110",
+    "scripts/agent-config-paths.txt": "c1872a95f672f1e1313664fc74beda33e5d59cfd5682b1eb8eaabe3df31fae82",
     "scripts/async_process.py": "38add2beeba6d2261546c107e8f24c6f7644874ecdebc94db4547088b1462b31",
+    "scripts/attribution-allowlist.txt": "84827f5236b352df692cc2e8793ea4625e5e5ad42cfb3b09abd03e06afa98669",
     "scripts/change_scope.py": "bbe924d8a807a0bfb0c8560b81c7664571568a6ee067fcad290821eef504ebc6",
+    "scripts/check_agent_config.py": "45b95e337496046fd64a4d7254d500a08e20e4f7731335676b9bc3a6334048ed",
+    "scripts/check_attribution.py": "842ea8b9ed80c18628094c24d36641da32546ee943ebe18922856606c4a8c25c",
+    "scripts/install-hooks.sh": "14aee0c579d813a57d6ef7f75cddf60b311274a5a905854095c37df3bc8d497f",
     "scripts/release.py": "5a91eda4071265fbb13d73e0b49a16339e3a996bf68ed07d372203b4b0eb5492",
     "scripts/release_proven_head.py": "09f29f5eb235dc8c5e08841ac78aec77fd566ae03b911e05268adb83765ffec8",
-    "scripts/workflow_contracts.py": "a4bb21d5cf699e4c1c078e181651475a13ff6d318134c1a7a99cc486585c2876"
+    "scripts/workflow_contracts.py": "a4328d56a61c16f9d1eeb5bd585fb6f0b17f2dc1730383a87e0bb176065ceb31"
   }
 }
