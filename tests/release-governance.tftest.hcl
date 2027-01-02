@@ -12,11 +12,6 @@ mock_provider "github" {
       archived   = false
     }
   }
-  mock_data "github_user" {
-    defaults = {
-      id = "272257197"
-    }
-  }
 }
 
 run "empty_defaults_do_not_manage_repositories" {
@@ -49,12 +44,12 @@ run "public_protections_keep_publication_disabled" {
   }
   assert {
     condition = (
-      one(github_repository_environment.release_standard["app/release"].reviewers).users == toset([272257197]) &&
+      try(length(github_repository_environment.release_standard["app/release"].reviewers), 0) == 0 &&
       github_repository_environment.release_standard["app/release"].prevent_self_review == false &&
       github_repository_environment.release_standard["app/release"].can_admins_bypass == true &&
       github_repository_environment_deployment_policy.release_standard["app/release"].branch_pattern == "main"
     )
-    error_message = "Keep owner approval with administrator bypass and the default-branch-only policy."
+    error_message = "Keep no required reviewer, administrator bypass and the default-branch-only policy."
   }
   assert {
     condition = alltrue([
