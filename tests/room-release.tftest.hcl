@@ -10,9 +10,6 @@ mock_provider "github" {
       default_branch = "main"
     }
   }
-  mock_data "github_user" {
-    defaults = { id = "319626568" }
-  }
 }
 
 run "publication_disabled_and_protected" {
@@ -21,7 +18,7 @@ run "publication_disabled_and_protected" {
     condition = (
       github_repository_environment.room_release.repository == "room-inventory-ios" &&
       github_repository_environment.room_release.environment == "release" &&
-      one(github_repository_environment.room_release.reviewers).users == toset([319626568]) &&
+      try(length(github_repository_environment.room_release.reviewers), 0) == 0 &&
       !github_repository_environment.room_release.prevent_self_review &&
       github_repository_environment.room_release.can_admins_bypass &&
       !one(github_repository_environment.room_release.deployment_branch_policy).protected_branches &&
@@ -32,7 +29,7 @@ run "publication_disabled_and_protected" {
       github_actions_variable.room_release_channels_enabled.variable_name == "RELEASE_CHANNELS_ENABLED" &&
       github_actions_variable.room_release_channels_enabled.value == "false"
     )
-    error_message = "Room must start with publication disabled, the verified reviewer and a main-branch-only policy."
+    error_message = "Room must start with publication disabled, no required reviewer and a main-branch-only policy."
   }
 }
 
@@ -67,15 +64,6 @@ run "reject_changed_default_branch" {
     }
   }
   expect_failures = [data.github_repository.room_release]
-}
-
-run "reject_reviewer_identity_change" {
-  command = plan
-  override_data {
-    target = data.github_user.room_release_reviewer
-    values = { id = "1" }
-  }
-  expect_failures = [data.github_user.room_release_reviewer]
 }
 
 run "reject_recreated_repository" {
